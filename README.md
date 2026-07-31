@@ -8,8 +8,8 @@ panel.
 
 ## Live Website
 
-- Website: [https://gorbaano-original.vercel.app](https://gorbaano-original.vercel.app)
-- Admin panel: [https://gorbaano-original.vercel.app/admin.html](https://gorbaano-original.vercel.app/admin.html)
+- Website: [https://gorbaano-original.vercel.app]([https://gorbaano-original.vercel.app](https://gorbaano.vercel.app/))
+- Admin panel: [https://gorbaano-original.vercel.app/admin.html]([https://gorbaano-original.vercel.app/admin.html](https://gorbaano.vercel.app/admin.html))
 
 ## Main Features
 
