@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#66142f">
+  <title>GorBaano Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="GorBaano-GB-Logo-Ultra-HD-4096.png" alt="GorBaano logo">
+        <div><strong>GorBaano</strong><span>Administration</span></div>
+      </div>
+      <p class="eyebrow">Secure workspace</p>
+      <h1>Welcome back, Prathmesh</h1>
+      <p class="muted">Sign in to manage applications and website information.</p>
+      <form id="login-form">
+        <label>Email address
+          <input id="admin-email" type="email" value="admin@gmail.com" autocomplete="username" required>
+        </label>
+        <label>Password
+          <span class="password-wrap">
+            <input id="admin-password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <p class="form-error" id="login-error"></p>
+        <button class="primary-btn login-btn" type="submit">Sign in to dashboard</button>
+      </form>
+      <div class="demo-note"><strong>Secure login:</strong> use the administrator account created in Supabase Authentication.</div>
+      <a class="back-link" href="index.html">← Back to website</a>
+    </div>
+  </section>
+
+  <div class="admin-app hidden" id="admin-app">
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="index.html">
+        <img src="GorBaano-GB-Logo-Ultra-HD-4096.png" alt="">
+        <div><strong>GorBaano</strong><span>Admin console</span></div>
+      </a>
+      <nav class="side-nav">
+        <button class="nav-tab active" data-page="overview"><span>⌂</span> Overview</button>
+        <button class="nav-tab" data-page="applications"><span>♙</span> Applications <b id="nav-app-count">0</b></button>
+        <button class="nav-tab" data-page="fees"><span>₹</span> Course Fees</button>
+        <button class="nav-tab" data-page="analytics"><span>↗</span> Website Analytics</button>
+        <button class="nav-tab" data-page="links"><span>↗</span> URL Manager</button>
+        <button class="nav-tab" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="side-bottom">
+        <a href="index.html" target="_blank">View public website ↗</a>
+        <button id="logout-btn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow" id="page-eyebrow">Dashboard</p>
+          <h2 id="page-title">Overview</h2>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="refresh-btn" title="Refresh">↻</button>
+          <div class="notification-wrap">
+            <button class="icon-btn notification-btn" id="notification-btn" title="New applications">♢<b class="notification-badge hidden" id="notification-badge">0</b></button>
+            <div class="notification-panel hidden" id="notification-panel">
+              <div class="notification-head"><div><p class="eyebrow">Updates</p><h3>Notifications</h3></div><button id="mark-read-btn">Mark all read</button></div>
+              <div id="notification-list"></div>
+            </div>
+          </div>
+          <div class="admin-avatar">PD</div>
+          <div class="admin-name"><strong>Prathmesh</strong><span>Super Admin</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-overview">
+          <div class="welcome">
+            <div><p class="eyebrow">Good day, Prathmesh</p><h3>Here is what is happening at GorBaano.</h3><p>Review new admissions, website engagement and your academy links.</p></div>
+            <button class="primary-btn" data-go="applications">View applications</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon wine">♙</span><div><p>Total applications</p><h3 id="stat-total">0</h3><small>All student submissions</small></div></article>
+            <article class="stat-card"><span class="stat-icon gold">◷</span><div><p>Pending review</p><h3 id="stat-pending">0</h3><small>Requires your attention</small></div></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Approved</p><h3 id="stat-approved">0</h3><small>Confirmed applications</small></div></article>
+            <article class="stat-card"><span class="stat-icon blue">↗</span><div><p>Website views</p><h3 id="stat-views">0</h3><small>Tracked on this browser</small></div></article>
+          </div>
+          <div class="two-columns">
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">Latest activity</p><h3>Recent applications</h3></div><button class="text-btn" data-go="applications">View all</button></div>
+              <div id="recent-list" class="recent-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">Application health</p><h3>Status breakdown</h3></div></div>
+              <div class="donut-row">
+                <div class="donut" id="status-donut"><span id="donut-total">0</span></div>
+                <div class="legend">
+                  <p><i class="dot pending"></i>Pending <b id="legend-pending">0</b></p>
+                  <p><i class="dot approved"></i>Approved <b id="legend-approved">0</b></p>
+                  <p><i class="dot contacted"></i>Contacted <b id="legend-contacted">0</b></p>
+                  <p><i class="dot rejected"></i>Rejected <b id="legend-rejected">0</b></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-applications">
+          <div class="toolbar">
+            <div class="search-box">⌕<input id="student-search" type="search" placeholder="Search name, ID, phone, email or city"></div>
+            <select id="status-filter"><option value="All">All statuses</option><option>Pending</option><option>Contacted</option><option>Approved</option><option>Rejected</option></select>
+            <button class="secondary-btn" id="export-btn">Export CSV</button>
+            <button class="primary-btn" id="add-student-btn">+ Add student</button>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Student</th><th>Contact</th><th>City</th><th>Batch</th><th>Applied on</th><th>Application</th><th>Payment</th><th>Actions</th></tr></thead>
+                <tbody id="applications-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="applications-empty"><span>♙</span><h3>No applications found</h3><p>Student applications from the website will appear here.</p></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-fees">
+          <div class="page-intro">
+            <div><p class="eyebrow">Pricing controls</p><h3>Course Fee Management</h3><p>Edit the price tags shown throughout the public website.</p></div>
+            <a class="secondary-btn" href="index.html#fees" target="_blank">Preview website ↗</a>
+          </div>
+          <div class="fee-admin-grid">
+            <form class="panel fee-editor" id="fee-form">
+              <div class="panel-head"><div><p class="eyebrow">Published pricing</p><h3>Edit course fees</h3></div><span class="fee-live">● Live</span></div>
+              <label>Currency symbol<input id="fee-currency" maxlength="3" value="₹" required></label>
+              <label>Monthly course fee<input id="monthly-fee" type="number" min="0" step="1" value="3000" required></label>
+              <label>One-time admission fee<input id="admission-fee" type="number" min="0" step="1" value="150" required></label>
+              <label>Effective from<input id="fee-effective-date" type="date"></label>
+              <button class="primary-btn" type="submit">Save and publish fees</button>
+            </form>
+            <article class="panel fee-preview-card">
+              <p class="eyebrow">Website preview</p><h3>Current price tags</h3>
+              <div class="preview-price"><span>Monthly Fee</span><strong id="preview-monthly">₹3,000</strong><small>Per month</small></div>
+              <div class="preview-price gold-preview"><span>Admission Fee</span><strong id="preview-admission">₹150</strong><small>One-time payment</small></div>
+              <p class="fee-note">New applications automatically save the latest fee amounts. Existing applications keep their recorded fee values.</p>
+            </article>
+          </div>
+          <article class="panel payment-summary">
+            <div class="panel-head"><div><p class="eyebrow">Collection overview</p><h3>Student fee payments</h3></div><button class="text-btn" data-go="applications">Manage payments</button></div>
+            <div class="payment-stats">
+              <div><span>Total expected</span><strong id="payment-expected">₹0</strong></div>
+              <div><span>Total collected</span><strong id="payment-collected">₹0</strong></div>
+              <div><span>Paid students</span><strong id="payment-paid-count">0</strong></div>
+              <div><span>Payment pending</span><strong id="payment-unpaid-count">0</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon wine">◉</span><div><p>Total page views</p><h3 id="analytics-views">0</h3><small>Since tracking started</small></div></article>
+            <article class="stat-card"><span class="stat-icon gold">⌁</span><div><p>Applications</p><h3 id="analytics-apps">0</h3><small>Form conversions</small></div></article>
+            <article class="stat-card"><span class="stat-icon green">%</span><div><p>Conversion rate</p><h3 id="analytics-rate">0%</h3><small>Applications ÷ views</small></div></article>
+            <article class="stat-card"><span class="stat-icon blue">◷</span><div><p>Last visit</p><h3 class="small-number" id="analytics-last">—</h3><small>Most recent page load</small></div></article>
+          </div>
+          <div class="two-columns">
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">Last seven days</p><h3>Website traffic</h3></div></div><div class="bar-chart" id="traffic-chart"></div></article>
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">Navigation interest</p><h3>Most clicked sections</h3></div></div><div class="section-stats" id="section-stats"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-links">
+          <div class="page-intro"><div><p class="eyebrow">Website controls</p><h3>URL Link Manager</h3><p>Add important links or update website buttons with a CSS selector.</p></div><button class="primary-btn" id="add-link-btn">+ Add URL link</button></div>
+          <div class="link-grid" id="link-grid"></div>
+          <div class="panel helper-panel">
+            <h3>How selector updates work</h3>
+            <p>Use a selector such as <code>.btn-whatsapp</code>, <code>.social-icon</code>, or <code>#floating-whatsapp</code>. Enabled links are automatically applied when the public website opens.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="settings-grid">
+            <form class="panel" id="profile-form">
+              <div class="panel-head"><div><p class="eyebrow">Academy profile</p><h3>Admin settings</h3></div></div>
+              <label>Academy name<input id="setting-academy" value="GorBaano Fashion Design Academy"></label>
+              <label>Admin display name<input id="setting-name" value="Administrator"></label>
+              <label>Contact email<input id="setting-email" type="email" value="admission@gorbaano.com"></label>
+              <label>WhatsApp number<input id="setting-phone" value="+91 99999 99999"></label>
+              <button class="primary-btn" type="submit">Save settings</button>
+            </form>
+            <article class="panel warning-panel">
+              <p class="eyebrow">Data management</p><h3>Browser data</h3>
+              <p>Student submissions and payments are stored in Supabase. Export a CSV backup regularly.</p>
+              <button class="secondary-btn" id="seed-btn">Load sample applications</button>
+              <button class="danger-btn" id="clear-btn">Delete all applications</button>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

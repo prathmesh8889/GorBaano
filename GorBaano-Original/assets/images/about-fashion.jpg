@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="aboutBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7A1F3D" />
+      <stop offset="100%" stop-color="#4B1026" />
+    </linearGradient>
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6A756" />
+      <stop offset="100%" stop-color="#F5E8DC" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#aboutBg)" />
+  <g opacity="0.2" stroke="url(#goldAcc)" stroke-width="3" fill="none">
+    <rect x="40" y="40" width="720" height="520" rx="20" />
+    <path d="M100,100 L700,500 M700,100 L100,500" stroke-dasharray="10 10" />
+    <circle cx="400" cy="300" r="180" />
+  </g>
+  <text x="400" y="280" font-family="'Playfair Display', Georgia, serif" font-size="38" font-weight="700" fill="#D6A756" text-anchor="middle">Fashion Atelier &amp; Studio</text>
+  <text x="400" y="330" font-family="'Poppins', sans-serif" font-size="18" fill="#FFF8F0" text-anchor="middle">Theory &amp; Practical Training</text>
+</svg>
